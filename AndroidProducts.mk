@@ -8,7 +8,7 @@ PRODUCT_MAKEFILES := \
     $(LOCAL_DIR)/aospa_sweet2.mk \
     $(LOCAL_DIR)/yaap_sweet2.mk \
     $(LOCAL_DIR)/yaap_sweet2_vanilla.mk \
-    $(LOCAL_DIR)/pixelos-clo_sweet2.mk
+    custom_sweet2:$(LOCAL_DIR)/pixelos-clo_sweet2.mk
 
 COMMON_LUNCH_CHOICES := \
     rr_sweet2-cp2a-user \
