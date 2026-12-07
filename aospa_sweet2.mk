@@ -35,4 +35,5 @@ TARGET_SCREEN_WIDTH := 1080
 PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
     dalvik.vm.dex2oat-threads=4 \
     dalvik.vm.boot-dex2oat-threads=4 \
+    ro.build.maintainer=rehanseekap \
     ro.hw_timeout_multiplier=2
