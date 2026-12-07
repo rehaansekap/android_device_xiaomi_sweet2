@@ -40,6 +40,14 @@ TARGET_SUPPORTS_QUICK_TAP := false
 # Google -> Play Integrity DEVICE gagal). Pakai fingerprint device di atas.
 TARGET_ENABLE_FP_OVERRIDE := false
 
+# TARGET_NO_RECOVERY=true (OrangeFox) leaves BUILDING_RECOVERY_IMAGE empty,
+# which leaves recovery_fstab empty, which makes build_ota_package=false,
+# so the OTA zip is never created and `m pixelos` fails at packaging.
+# Force building the recovery image so the OTA package is generated.
+# Note: the recovery image will be included in the zip; re-flash OrangeFox
+# afterwards if it gets overwritten when flashing the ROM.
+PRODUCT_BUILD_RECOVERY_IMAGE := true
+
 PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
     ro.build.maintainer=rehanseekap \
     ro.build.product=$(PRODUCT_DEVICE)
