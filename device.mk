@@ -88,3 +88,17 @@ PRODUCT_PACKAGES += \
 
 # Call the proprietary setup
 $(call inherit-product, vendor/xiaomi/sweet2/sweet2-vendor.mk)
+
+# Release signing keys (risingOS).
+# The keys live in vendor/lineage-priv/keys, a local directory that is not
+# tracked by git. Without this include the build silently falls back to AOSP
+# test-keys — Soong then reports
+#   DefaultSystemDevCertificate = build/make/target/product/security/testkey
+# and every system APK is signed with testkey instead of the release key.
+# Warn loudly instead of failing when the keys are absent, so a fresh sync on
+# another machine still builds (just with test-keys).
+ifeq ($(wildcard vendor/lineage-priv/keys/keys.mk),)
+    $(warning vendor/lineage-priv/keys not found - this build will be signed with AOSP test-keys)
+else
+    -include vendor/lineage-priv/keys/keys.mk
+endif
