@@ -30,6 +30,12 @@ PRODUCT_BUILD_PROP_OVERRIDES += \
     DeviceName=$(PRODUCT_DEVICE) \
     DeviceProduct=$(PRODUCT_SYSTEM_NAME)
 
+# OTA packaging reads ro.build.product (build/make/tools/releasetools/non_ab_ota.py).
+# Android 16 no longer sets it globally, so declare it here — after PRODUCT_DEVICE is
+# assigned, otherwise the value expands to empty.
+PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
+    ro.build.product=$(PRODUCT_DEVICE)
+
 # Dexopt & watchdog tuning (first boot lebih toleran)
 PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
     dalvik.vm.dex2oat-threads=4 \
