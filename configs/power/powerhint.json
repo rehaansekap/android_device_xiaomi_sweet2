@@ -16,7 +16,9 @@
       "Values": [
         "9999999",
         "1248000",
-        "576000"
+        "576000",
+        "1804800",
+        "1324800"
       ],
       "ResetOnInit": true
     },
@@ -35,7 +37,8 @@
       "Path": "/sys/devices/system/cpu/cpu6/cpufreq/scaling_min_freq",
       "Values": [
         "9999999",
-        "652800"
+        "652800",
+        "2304000"
       ],
       "ResetOnInit": true
     },
@@ -84,6 +87,25 @@
       "Values": [
         "10000",
         "80"
+      ],
+      "ResetOnInit": true
+    },
+    {
+      "Name": "TASchedtuneBoost",
+      "Path": "/dev/stune/top-app/schedtune.boost",
+      "Values": [
+        "40",
+        "35",
+        "10"
+      ],
+      "ResetOnInit": true
+    },
+    {
+      "Name": "TASchedtuneHighCap",
+      "Path": "/dev/stune/top-app/schedtune.prefer_high_cap",
+      "Values": [
+        "1",
+        "0"
       ],
       "ResetOnInit": true
     },
@@ -158,7 +180,7 @@
       "Values": [
         "1",
         "0"
-      ],
+      ]
     },
     {
       "Name": "PowerHALMainState",
@@ -341,6 +363,102 @@
       "Node": "DoubleTapToWakeEnable",
       "Duration": 0,
       "Value": "1"
+    },
+    {
+      "PowerHint": "CAMERA_LAUNCH",
+      "Node": "CPUBigClusterMaxFreq",
+      "Duration": 1500,
+      "Value": "9999999"
+    },
+    {
+      "PowerHint": "CAMERA_LAUNCH",
+      "Node": "CPUBigClusterMinFreq",
+      "Duration": 1500,
+      "Value": "2304000"
+    },
+    {
+      "PowerHint": "CAMERA_LAUNCH",
+      "Node": "CPULittleClusterMinFreq",
+      "Duration": 1500,
+      "Value": "1804800"
+    },
+    {
+      "PowerHint": "CAMERA_LAUNCH",
+      "Node": "TASchedtuneBoost",
+      "Duration": 1500,
+      "Value": "40"
+    },
+    {
+      "PowerHint": "CAMERA_LAUNCH",
+      "Node": "TASchedtuneHighCap",
+      "Duration": 1500,
+      "Value": "1"
+    },
+    {
+      "PowerHint": "CAMERA_LAUNCH",
+      "Node": "GPUMinFreq",
+      "Duration": 1500,
+      "Value": "430000000"
+    },
+    {
+      "PowerHint": "CAMERA_LAUNCH",
+      "Node": "CPUBWMinFreq",
+      "Duration": 1500,
+      "Value": "14236"
+    },
+    {
+      "PowerHint": "CAMERA_LAUNCH",
+      "Node": "LLCCBWMinFreq",
+      "Duration": 1500,
+      "Value": "6881"
+    },
+    {
+      "PowerHint": "CAMERA_LAUNCH",
+      "Node": "L3LittleClusterMinFreq",
+      "Duration": 1500,
+      "Value": "1459200000"
+    },
+    {
+      "PowerHint": "CAMERA_LAUNCH",
+      "Node": "L3BigClusterMinFreq",
+      "Duration": 1500,
+      "Value": "1459200000"
+    },
+    {
+      "PowerHint": "CAMERA_SHOT",
+      "Node": "CPUBigClusterMinFreq",
+      "Duration": 1000,
+      "Value": "2304000"
+    },
+    {
+      "PowerHint": "CAMERA_SHOT",
+      "Node": "CPULittleClusterMinFreq",
+      "Duration": 1000,
+      "Value": "1324800"
+    },
+    {
+      "PowerHint": "CAMERA_SHOT",
+      "Node": "TASchedtuneBoost",
+      "Duration": 1000,
+      "Value": "35"
+    },
+    {
+      "PowerHint": "CAMERA_SHOT",
+      "Node": "TASchedtuneHighCap",
+      "Duration": 1000,
+      "Value": "1"
+    },
+    {
+      "PowerHint": "CAMERA_SHOT",
+      "Node": "CPUBWMinFreq",
+      "Duration": 1000,
+      "Value": "14236"
+    },
+    {
+      "PowerHint": "CAMERA_SHOT",
+      "Node": "LLCCBWMinFreq",
+      "Duration": 1000,
+      "Value": "6881"
     }
   ]
 }
