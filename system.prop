@@ -5,7 +5,7 @@
 
 # Hardware Description (ArrowOS ext About page)
 ro.ext.maintainer=rehanseekap
-ro.ext.model=2209116AG
+ro.ext.model=Redmi Note 12 Pro 4G
 ro.ext.processor=Snapdragon 732G
 ro.ext.battery=5000
 ro.ext.camera.front=16
