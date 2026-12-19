@@ -1,0 +1,12 @@
+#
+# SPDX-FileCopyrightText: The ArrowOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# Hardware Description (ArrowOS ext About page)
+ro.ext.maintainer=rehanseekap
+ro.ext.model=2209116AG
+ro.ext.processor=Snapdragon 732G
+ro.ext.battery=5000
+ro.ext.camera.front=16
+ro.ext.camera.rear=108,8,2,2

@@ -15,6 +15,7 @@ $(call inherit-product, $(LOCAL_PATH)/device.mk)
 ARROW_TYPE := COMMUNITY
 DEVICE_MAINTAINER := rehanseekap
 DEVICE_MAINTAINER_LINK := https://github.com/rehanseekap
+TARGET_USE_DOLBY := true
 
 # Inherit Arrow common configuration
 $(call inherit-product, vendor/arrow/config/common.mk)

@@ -32,8 +32,12 @@ BOARD_SUPER_PARTITION_SIZE := 9126805504
 BOARD_QTI_DYNAMIC_PARTITIONS_SIZE := 9122611200 # (BOARD_SUPER_PARTITION_SIZE - 4194304) 4MiB overhead
 
 # Properties
+TARGET_SYSTEM_PROP += $(DEVICE_PATH)/system.prop
 TARGET_ODM_PROP += $(DEVICE_PATH)/properties/odm.prop
 TARGET_VENDOR_PROP += $(DEVICE_PATH)/properties/vendor.prop
+
+# Dolby (ArrowOS ext: vendor/lunaris/dolby)
+TARGET_USE_DOLBY := true
 
 # Screen density
 TARGET_SCREEN_DENSITY := 440
