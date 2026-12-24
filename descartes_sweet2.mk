@@ -1,0 +1,68 @@
+#
+# Copyright (C) 2026 The DescartesOS Project
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# Device codename for version.mk (LINEAGE_VERSION / ro.descartes.device)
+LINEAGE_BUILD := sweet2
+
+# Inherit from those products. Most specific first.
+$(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit.mk)
+$(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
+
+# Inherit from device.
+$(call inherit-product, $(LOCAL_PATH)/device.mk)
+
+# DescartesOS device properties (read by vendor/lineage/config/version.mk)
+DESCARTES_BUILD_TYPE := UNOFFICIAL
+DESCARTES_MAINTAINER := rehanseekap
+DESCARTES_PROCESSOR := Snapdragon_732G
+DESCARTES_BATTERY := 5000_mAh
+DESCARTES_DISPLAY := 6.67_AMOLED_120Hz
+DESCARTES_CAMERA_REAR_INFO := 108,8,2,2
+DESCARTES_CAMERA_FRONT_INFO := 16
+
+# GMS: full bundle (default gms_full.mk; TARGET_USES_MINI_GAPPS / TARGET_USES_PICO_GAPPS not set)
+WITH_GMS := true
+
+# Inherit some common DescartesOS stuff.
+$(call inherit-product, vendor/lineage/config/common_full_phone.mk)
+
+# Firmware & Hardware Feature Flags
+TARGET_FACE_UNLOCK_SUPPORTED := true
+TARGET_BUILD_DEVICE_AS_WEBCAM := true
+TARGET_SUPPORTS_QUICK_TAP := true
+TARGET_ENABLE_BLUR := true
+TARGET_DISABLE_MATLOG := true
+
+# Device Identity: Xiaomi Redmi Note 12 Pro 4G (sweet2)
+PRODUCT_BRAND := Xiaomi
+PRODUCT_DEVICE := sweet2
+PRODUCT_MANUFACTURER := Xiaomi
+PRODUCT_MODEL := Redmi Note 12 Pro 4G
+PRODUCT_NAME := descartes_sweet2
+PRODUCT_SYSTEM_DEVICE := sweet2
+PRODUCT_SYSTEM_NAME := sweet_global2
+
+PRODUCT_GMS_CLIENTID_BASE := android-xiaomi
+
+# Fingerprint & Build Properties: Original Redmi Note 12 Pro 4G
+PRODUCT_BUILD_PROP_OVERRIDES += \
+    BuildDesc="sweet_global2-user 13 TKQ1.221114.001 V816.0.13.0.THGMIXM release-keys" \
+    BuildFingerprint=Redmi/sweet_global2/sweet:13/TKQ1.221114.001/V816.0.13.0.THGMIXM:user/release-keys \
+    DeviceName=$(PRODUCT_DEVICE) \
+    DeviceProduct=$(PRODUCT_SYSTEM_NAME)
+
+PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
+    ro.build.maintainer=rehanseekap \
+    ro.build.product=$(PRODUCT_DEVICE)
+
+TARGET_BOOT_ANIMATION_RES := 1080
+TARGET_SCREEN_WIDTH := 1080
+
+# Dexopt & watchdog tuning (first boot lebih toleran)
+PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
+    dalvik.vm.dex2oat-threads=4 \
+    dalvik.vm.boot-dex2oat-threads=4 \
+    ro.hw_timeout_multiplier=2

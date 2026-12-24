@@ -7,7 +7,9 @@ PRODUCT_MAKEFILES := \
     $(LOCAL_DIR)/bliss_sweet2.mk \
     $(LOCAL_DIR)/aospa_sweet2.mk \
     $(LOCAL_DIR)/yaap_sweet2.mk \
-    $(LOCAL_DIR)/yaap_sweet2_vanilla.mk
+    $(LOCAL_DIR)/yaap_sweet2_vanilla.mk \
+    $(LOCAL_DIR)/descartes_sweet2.mk \
+    $(LOCAL_DIR)/descartes_sweet2_vanilla.mk
 
 COMMON_LUNCH_CHOICES := \
     rr_sweet2-cp2a-user \
@@ -25,4 +27,8 @@ COMMON_LUNCH_CHOICES := \
     aospa_sweet2-user \
     aospa_sweet2-userdebug \
     yaap_sweet2-cp2a-userdebug \
-    yaap_sweet2_vanilla-cp2a-userdebug
+    yaap_sweet2_vanilla-cp2a-userdebug \
+    descartes_sweet2-cp2a-user \
+    descartes_sweet2-cp2a-userdebug \
+    descartes_sweet2_vanilla-cp2a-user \
+    descartes_sweet2_vanilla-cp2a-userdebug
