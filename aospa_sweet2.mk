@@ -48,3 +48,12 @@ TARGET_BOOT_ANIMATION_RES := 1080
 # components (TARGET_COMMON_QTI_COMPONENTS is empty). Exclude them from Soong bp
 # scanning so their cross-version/32-bit variant references do not break analysis.
 PRODUCT_SOURCE_ROOT_DIRS += -vendor/qcom/common
+
+# FM: sweet2 ships the stock (Lineage-style) prebuilt FM stack from
+# vendor/xiaomi/sm6150-common (vendor.qti.hardware.fm@1.0, -impl, fm_helium,
+# libfm-hci). AOSPA's source fm_helium/libfm-hci and its HIDL FM interface
+# (vendor.qti.hardware.fm@1.0) install the same files -> skip them.
+PRODUCT_SOURCE_ROOT_DIRS += \
+    -vendor/qcom/opensource/commonsys/fm/helium \
+    -vendor/qcom/opensource/commonsys/fm/fm_hci \
+    -vendor/aospa/interfaces/qcom/fm/1.0
