@@ -1,4 +1,7 @@
 # Inherit from those products. Most specific first.
+# Platform must be set before QCOM common makefiles are parsed
+TARGET_BOARD_PLATFORM := sm6150
+
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 
@@ -36,3 +39,6 @@ PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
     dalvik.vm.dex2oat-threads=4 \
     dalvik.vm.boot-dex2oat-threads=4 \
     ro.hw_timeout_multiplier=2
+
+# Boot animation resolution.
+TARGET_BOOT_ANIMATION_RES := 1080

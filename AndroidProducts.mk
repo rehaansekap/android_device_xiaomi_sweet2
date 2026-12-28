@@ -24,8 +24,8 @@ COMMON_LUNCH_CHOICES := \
     halcyon_sweet2-cp2a-userdebug \
     bliss_sweet2-cp2a-user \
     bliss_sweet2-cp2a-userdebug \
-    aospa_sweet2-user \
-    aospa_sweet2-userdebug \
+    aospa_sweet2-cp2a-user \
+    aospa_sweet2-cp2a-userdebug \
     yaap_sweet2-cp2a-userdebug \
     yaap_sweet2_vanilla-cp2a-userdebug \
     descartes_sweet2-cp2a-user \
