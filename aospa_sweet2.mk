@@ -42,3 +42,9 @@ PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
 
 # Boot animation resolution.
 TARGET_BOOT_ANIMATION_RES := 1080
+
+# AOSPA/CLO vendor/qcom/common holds prebuilt sets for newer QCOM platforms; sweet2
+# uses its own vendor/xiaomi/sm6150-common blobs and does not inherit any of these
+# components (TARGET_COMMON_QTI_COMPONENTS is empty). Exclude them from Soong bp
+# scanning so their cross-version/32-bit variant references do not break analysis.
+PRODUCT_SOURCE_ROOT_DIRS += -vendor/qcom/common
