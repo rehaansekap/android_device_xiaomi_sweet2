@@ -2,6 +2,14 @@
 # Platform must be set before QCOM common makefiles are parsed
 TARGET_BOARD_PLATFORM := sm6150
 
+# Lineage power-libperfmgr (android.hardware.power IPower v7) is the power HAL.
+# Must be set before vendor/aospa/target/product/aospa-target.mk -> device/qcom/common/common.mk
+# is parsed (product config is read before BoardConfig in A17 envsetup.mk), otherwise
+# vendor/qcom/opensource/power/power-vendor-product.mk adds the legacy qcom IPower v6
+# HAL (power-v6.xml), which conflicts in VINTF with
+# android.hardware.power-service.lineage.xml.
+TARGET_PROVIDES_POWERHAL := true
+
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 
