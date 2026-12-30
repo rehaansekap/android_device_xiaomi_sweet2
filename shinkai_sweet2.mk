@@ -31,7 +31,8 @@ PRODUCT_BUILD_PROP_OVERRIDES += \
 
 # Shinkai Specific Settings
 TARGET_SCREEN_WIDTH := 1080
-SHINKAI_MAINTAINER := "rehanseekap"
+SHINKAI_MAINTAINER := rehaansekap
+SHINKAI_MAINTAINER_URL := https://github.com/rehaansekap
 TARGET_SUPPORTS_QUICK_TAP := false
 
 # Jangan pakai fingerprint canary bawaan vendor/custom (tidak tersertifikasi
