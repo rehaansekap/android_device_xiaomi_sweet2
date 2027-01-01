@@ -299,6 +299,9 @@
     <!-- The default refresh rate. Locked to 120Hz out of the box to avoid 60/120Hz gamma flicker. -->
     <integer name="config_defaultRefreshRate">120</integer>
 
+    <!-- Default to gesture navigation (0=3-button, 1=2-button, 2=gesture) -->
+    <integer name="config_navBarInteractionMode">2</integer>
+
     <!-- The default intensity level for haptic feedback. See
          Settings.System.HAPTIC_FEEDBACK_INTENSITY more details on the constant values and
          meanings. -->
